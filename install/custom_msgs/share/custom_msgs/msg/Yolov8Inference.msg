@@ -1,2 +1,1 @@
-std_msgs/Header header
-InferenceResult[] yolov8_inference
+/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/src/custom_msgs/msg/Yolov8Inference.msg

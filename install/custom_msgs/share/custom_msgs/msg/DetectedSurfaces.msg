@@ -1,4 +1,1 @@
-uint32 surface_id
-geometry_msgs/Point position
-float32 height
-float32 width
+/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/src/custom_msgs/msg/DetectedSurfaces.msg

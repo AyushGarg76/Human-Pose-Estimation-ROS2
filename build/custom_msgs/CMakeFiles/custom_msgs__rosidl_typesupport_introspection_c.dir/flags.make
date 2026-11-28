@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = -DRCUTILS_ENABLE_FAULT_INJECTION -DROSIDL_TYPESUPPORT_INTROSPECTION_C_BUILDING_DLL_custom_msgs -DROS_PACKAGE_NAME=\"custom_msgs\"
 
-C_INCLUDES = -I/home/user/ros2_ws/build/custom_msgs/rosidl_typesupport_introspection_c -I/home/user/ros2_ws/build/custom_msgs/rosidl_generator_c -isystem /home/simulations/ros2_sims_ws/install/geometry_msgs/include/geometry_msgs -isystem /home/simulations/ros2_sims_ws/install/std_msgs/include/std_msgs -isystem /home/simulations/ros2_sims_ws/install/builtin_interfaces/include/builtin_interfaces -isystem /opt/ros/humble/include/rosidl_runtime_c -isystem /opt/ros/humble/include/rcutils -isystem /opt/ros/humble/include/rosidl_typesupport_interface -isystem /opt/ros/humble/include/rosidl_typesupport_introspection_c
+C_INCLUDES = -I/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/custom_msgs/rosidl_typesupport_introspection_c -I/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/custom_msgs/rosidl_generator_c -isystem /opt/ros/humble/include/geometry_msgs -isystem /opt/ros/humble/include/std_msgs -isystem /opt/ros/humble/include/builtin_interfaces -isystem /opt/ros/humble/include/rosidl_runtime_c -isystem /opt/ros/humble/include/rcutils -isystem /opt/ros/humble/include/rosidl_typesupport_interface -isystem /opt/ros/humble/include/rosidl_typesupport_introspection_c
 
 C_FLAGS = -fPIC -Wall -std=gnu11
 

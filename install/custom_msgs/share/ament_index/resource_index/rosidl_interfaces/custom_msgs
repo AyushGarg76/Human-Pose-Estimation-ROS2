@@ -1,16 +1,1 @@
-msg/DetectedObjects.idl
-msg/DetectedObjects.msg
-msg/DetectedSurfaces.idl
-msg/DetectedSurfaces.msg
-msg/InferenceResult.idl
-msg/InferenceResult.msg
-msg/PoseKeypoint.idl
-msg/PoseKeypoint.msg
-msg/PoseResult.idl
-msg/PoseResult.msg
-msg/SegmentationResult.idl
-msg/SegmentationResult.msg
-msg/Yolov8Inference.idl
-msg/Yolov8Inference.msg
-msg/Yolov8Segmentation.idl
-msg/Yolov8Segmentation.msg
+/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/custom_msgs/ament_cmake_index/share/ament_index/resource_index/rosidl_interfaces/custom_msgs

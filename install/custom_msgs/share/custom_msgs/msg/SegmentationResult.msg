@@ -1,6 +1,1 @@
-int64 class_id
-string class_name
-float64 x
-float64 y
-float64 width
-float64 height
+/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/src/custom_msgs/msg/SegmentationResult.msg

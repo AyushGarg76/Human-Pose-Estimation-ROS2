@@ -1,11 +1,1 @@
-// generated from rosidl_generator_cpp/resource/idl.hpp.em
-// generated code does not contain a copyright notice
-
-#ifndef CUSTOM_MSGS__MSG__DETECTED_OBJECTS_HPP_
-#define CUSTOM_MSGS__MSG__DETECTED_OBJECTS_HPP_
-
-#include "custom_msgs/msg/detail/detected_objects__struct.hpp"
-#include "custom_msgs/msg/detail/detected_objects__builder.hpp"
-#include "custom_msgs/msg/detail/detected_objects__traits.hpp"
-
-#endif  // CUSTOM_MSGS__MSG__DETECTED_OBJECTS_HPP_
+/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/custom_msgs/rosidl_generator_cpp/custom_msgs/msg/detected_objects.hpp

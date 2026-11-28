@@ -1,7 +1,0 @@
-[  1%] [34m[1mGenerating Rust code for ROS interfaces[0m
-[  2%] Built target custom_msgs__cpp
-[  2%] Built target ament_cmake_python_copy_custom_msgs
-[ 13%] Built target custom_msgs__rosidl_generator_c
-[ 25%] Built target custom_msgs__rosidl_typesupport_introspection_cpp
-[ 36%] Built target custom_msgs__rosidl_typesupport_fastrtps_cpp
-[ 47%] Built target custom_msgs__rosidl_typesupport_cpp

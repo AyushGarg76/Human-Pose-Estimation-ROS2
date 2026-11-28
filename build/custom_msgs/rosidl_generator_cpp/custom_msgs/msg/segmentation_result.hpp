@@ -7,5 +7,6 @@
 #include "custom_msgs/msg/detail/segmentation_result__struct.hpp"
 #include "custom_msgs/msg/detail/segmentation_result__builder.hpp"
 #include "custom_msgs/msg/detail/segmentation_result__traits.hpp"
+#include "custom_msgs/msg/detail/segmentation_result__type_support.hpp"
 
 #endif  // CUSTOM_MSGS__MSG__SEGMENTATION_RESULT_HPP_

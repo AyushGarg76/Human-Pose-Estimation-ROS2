@@ -7,5 +7,6 @@
 #include "custom_msgs/msg/detail/pose_keypoint__struct.hpp"
 #include "custom_msgs/msg/detail/pose_keypoint__builder.hpp"
 #include "custom_msgs/msg/detail/pose_keypoint__traits.hpp"
+#include "custom_msgs/msg/detail/pose_keypoint__type_support.hpp"
 
 #endif  // CUSTOM_MSGS__MSG__POSE_KEYPOINT_HPP_

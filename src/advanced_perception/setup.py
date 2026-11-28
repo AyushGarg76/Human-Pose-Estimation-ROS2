@@ -5,6 +5,11 @@ package_name = 'advanced_perception'
 setup(
     name=package_name,
     version='0.0.0',
+    options={
+        'build_scripts': {
+            'executable': '/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/.venv/bin/python3'
+        }
+    },
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',

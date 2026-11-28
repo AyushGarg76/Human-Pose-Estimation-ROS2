@@ -1,4 +1,1 @@
-#![allow(non_camel_case_types)]
-
-pub mod msg;
-
+/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/custom_msgs/rosidl_generator_rs/custom_msgs/rust/src/lib.rs

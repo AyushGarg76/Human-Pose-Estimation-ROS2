@@ -1,8 +1,8 @@
-# Install script for directory: /home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender
+# Install script for directory: /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/src/deepmind_bot/deepmind_bot_trajectory_sender
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/user/ros2_ws/install/deepmind_bot_trajectory_sender")
+  set(CMAKE_INSTALL_PREFIX "/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/install/deepmind_bot_trajectory_sender")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -43,75 +43,7 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender" TYPE DIRECTORY FILES "/home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender/scripts")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/deepmind_bot_trajectory_sender" TYPE PROGRAM FILES
-    "/home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender/scripts/send_trajectory_arm.py"
-    "/home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender/scripts/send_trajectory_head.py"
-    "/home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender/scripts/send_trajectory_gripper.py"
-    "/home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender/scripts/move_head.py"
-    )
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/package_run_dependencies" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/deepmind_bot_trajectory_sender")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/parent_prefix_path" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/deepmind_bot_trajectory_sender")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender/environment" TYPE FILE FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender/environment" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_environment_hooks/ament_prefix_path.dsv")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender/environment" TYPE FILE FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender/environment" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_environment_hooks/path.dsv")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_environment_hooks/local_setup.bash")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_environment_hooks/local_setup.sh")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_environment_hooks/local_setup.zsh")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_environment_hooks/local_setup.dsv")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_environment_hooks/package.dsv")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/packages" TYPE FILE FILES "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_index/share/ament_index/resource_index/packages/deepmind_bot_trajectory_sender")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender/cmake" TYPE FILE FILES
-    "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_core/deepmind_bot_trajectory_senderConfig.cmake"
-    "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_core/deepmind_bot_trajectory_senderConfig-version.cmake"
-    )
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/deepmind_bot_trajectory_sender" TYPE FILE FILES "/home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender/package.xml")
+  include("/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_trajectory_sender/ament_cmake_symlink_install/ament_cmake_symlink_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -122,5 +54,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/user/ros2_ws/build/deepmind_bot_trajectory_sender/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_trajectory_sender/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

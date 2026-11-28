@@ -1,7 +1,1 @@
-<?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-
-	<!-- Base Box -->
-     <xacro:property name="base_box_factor" value="1.0"/>
-
-</robot>
+/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/src/deepmind_bot/deepmind_bot_description/robot/properties.xacro

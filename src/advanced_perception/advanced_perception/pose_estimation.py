@@ -1,106 +1,191 @@
-#!/usr/bin/env python3
+#!/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/.venv/bin/python3
+
+import os
+import numpy as np
+
 from ultralytics import YOLO
+
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
+
 from custom_msgs.msg import PoseKeypoint, PoseResult
-import numpy as np
-from typing import List
 
 
 class PoseEstimationNode(Node):
-    def __init__(self) -> None:
+
+    def __init__(self):
         super().__init__("pose_estimation_node")
 
-        #Loading yolov8n model
+        # YOLOv8 Pose Model
+        model_path = os.path.expanduser(
+            "~/human_pose_estimation_ws/"
+            "Human-Pose-Estimation-using-YOLOv8-and-ROS2/"
+            "src/advanced_perception/data/yolov8n-pose.pt"
+        )
 
-        self.model = YOLO("/home/user/ros2_ws/src/advanced_perception/data/yolov8n-pose.pt") 
+        self.model = YOLO(model_path)
 
+        # Use CUDA if available
+        import torch
+        self.device = 0 if torch.cuda.is_available() else "cpu"
+
+        self.get_logger().info(
+            f"YOLOv8 loaded. Device: {self.device}"
+        )
+
+        self.bridge = CvBridge()
+
+        # Camera subscription
         self.subscription = self.create_subscription(
             Image,
             "/deepmind_robot1/deepmind_robot1_camera/image_raw",
             self.callback,
-            10)
+            qos_profile_sensor_data
+        )
 
-        self.pose_publisher = self.create_publisher(PoseResult, "/yolov8_pose_results", 1)
-        self.image_publisher = self.create_publisher(Image, "/pose_estimation_result", 1)
-        self.bridge = CvBridge()
+        # Publishers
+        self.pose_publisher = self.create_publisher(
+            PoseResult,
+            "/yolov8_pose_results",
+            10
+        )
 
+        self.image_publisher = self.create_publisher(
+            Image,
+            "/pose_estimation_result",
+            10
+        )
 
-    def callback(self, data: Image) -> None:
+        self.get_logger().info("Human Pose Estimation Node Started")
 
-        '''Performs pose estimation by extracting the detected keypoints and publishes the annotated image for visualisation.
-           It also calculates the angle between specified keypoints for further analysis'''
+    def callback(self, data):
 
-        img = self.bridge.imgmsg_to_cv2(data, "bgr8")
-        results = self.model(img)
+        try:
+            img = self.bridge.imgmsg_to_cv2(
+                data,
+                desired_encoding="bgr8"
+            )
 
-        #Initialising the PoseResult message 
+            results = self.model.predict(
+                source=img,
+                device=self.device,
+                imgsz=640,
+                conf=0.35,
+                verbose=False
+            )
 
-        pose_result = PoseResult()
-        pose_result.header.stamp = self.get_clock().now().to_msg()
-        pose_result.header.frame_id = "pose_estimation"
-
-        #Checking if results are valid and have keypoints
-
-        if results and hasattr(results[0], "keypoints") and results[0].keypoints.conf is not None:
-            #Extracting keypoints and thier confidence values
-            keypoints = results[0].keypoints.xy.cpu().numpy()[0]
-            confidence = results[0].keypoints.conf.cpu().numpy()[0]
-
-            # Populate PoseKeypoint messages
-            for idx, kpt in enumerate(keypoints):
-                keypoint = PoseKeypoint()
-                keypoint.id = idx
-                keypoint.x = float(kpt[0])
-                keypoint.y = float(kpt[1])
-                keypoint.confidence = float(confidence[idx])
-                pose_result.keypoints.append(keypoint)
-
-            # E.g., Left shoulder (5), Left elbow (7), and Left wrist (9)
-            self.calculate_angle(pose_result.keypoints, 5, 7, 9)
-            self.pose_publisher.publish(pose_result)
-
-            # Annotate frame and publish the image
             annotated_frame = results[0].plot()
-            img_msg = self.bridge.cv2_to_imgmsg(annotated_frame, 'bgr8')
+
+            if results[0].keypoints is not None:
+
+                all_keypoints = results[0].keypoints.xy.cpu().numpy()
+
+                all_confidence = (
+                    results[0].keypoints.conf.cpu().numpy()
+                    if results[0].keypoints.conf is not None
+                    else None
+                )
+
+                for person_idx, person_keypoints in enumerate(all_keypoints):
+
+                    pose_result = PoseResult()
+
+                    pose_result.header = data.header
+
+                    confidence = (
+                        all_confidence[person_idx]
+                        if all_confidence is not None
+                        else np.zeros(len(person_keypoints))
+                    )
+
+                    for idx, kpt in enumerate(person_keypoints):
+
+                        keypoint = PoseKeypoint()
+
+                        keypoint.id = idx
+                        keypoint.x = float(kpt[0])
+                        keypoint.y = float(kpt[1])
+                        keypoint.confidence = float(confidence[idx])
+
+                        pose_result.keypoints.append(keypoint)
+
+                    self.pose_publisher.publish(pose_result)
+
+                    # COCO keypoints:
+                    # 5 = Left shoulder
+                    # 7 = Left elbow
+                    # 9 = Left wrist
+
+                    if len(person_keypoints) >= 10:
+                        self.calculate_angle(
+                            person_keypoints,
+                            confidence,
+                            5, 7, 9
+                        )
+
+            # Publish annotated image even when no person is detected
+            img_msg = self.bridge.cv2_to_imgmsg(
+                annotated_frame,
+                encoding="bgr8"
+            )
+
+            img_msg.header = data.header
+
             self.image_publisher.publish(img_msg)
 
-        else:
-            self.get_logger().info("No keypoints detected in the image.")
+        except Exception as e:
+            self.get_logger().error(
+                f"Pose estimation error: {str(e)}"
+            )
+
+    def calculate_angle(self, keypoints, confidence, i, j, k):
+
+        # Ignore unreliable keypoints
+        if min(confidence[i], confidence[j], confidence[k]) < 0.35:
+            return
+
+        p1 = np.array(keypoints[i], dtype=float)
+        p2 = np.array(keypoints[j], dtype=float)
+        p3 = np.array(keypoints[k], dtype=float)
+
+        v1 = p1 - p2
+        v2 = p3 - p2
+
+        denominator = np.linalg.norm(v1) * np.linalg.norm(v2)
+
+        if denominator < 1e-6:
+            return
+
+        cosine = np.dot(v1, v2) / denominator
+        cosine = np.clip(cosine, -1.0, 1.0)
+
+        angle = np.degrees(np.arccos(cosine))
+
+        self.get_logger().info(
+            f"Left elbow angle: {angle:.2f} degrees"
+        )
 
 
-    def calculate_angle(self, keypoints: List[PoseKeypoint], index1: int, index2: int, index3: int) -> None:
-        """ Calculate the angle in degrees between three keypoints """
-        # Make sure we have enough keypoints
-        if len(keypoints) >= 3:
-            pt1 = [keypoints[index1].x, keypoints[index1].y]
-            pt2 = [keypoints[index2].x, keypoints[index2].y]
-            pt3 = [keypoints[index3].x, keypoints[index3].y]
+def main(args=None):
 
-            # Calculate the vectors
-            v1 = np.array(pt1) - np.array(pt2)
-            v2 = np.array(pt3) - np.array(pt2)
-            
-            # Calculate the angle in radians
-            angle_rad = np.arccos(np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2)))
-            
-            # Convert to degrees
-            angle_deg = np.degrees(angle_rad)
-            
-            self.get_logger().info(f"The angle between the keypoints {index1}, {index2} and {index3} is equal to {angle_deg:.2f} degrees.")
-
-        else:
-            self.get_logger().info(f"Not enough keypoints to calculate the angle ...")
-
-
-def main(args=None) -> None:
     rclpy.init(args=args)
-    pose_estimation = PoseEstimationNode()
-    rclpy.spin(pose_estimation)
-    pose_estimation.destroy_node()
-    rclpy.shutdown()
 
-if __name__ == '__main__':
+    node = PoseEstimationNode()
+
+    try:
+        rclpy.spin(node)
+
+    except KeyboardInterrupt:
+        pass
+
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == "__main__":
     main()

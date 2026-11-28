@@ -7,5 +7,6 @@
 #include "custom_msgs/msg/detail/detected_surfaces__struct.hpp"
 #include "custom_msgs/msg/detail/detected_surfaces__builder.hpp"
 #include "custom_msgs/msg/detail/detected_surfaces__traits.hpp"
+#include "custom_msgs/msg/detail/detected_surfaces__type_support.hpp"
 
 #endif  // CUSTOM_MSGS__MSG__DETECTED_SURFACES_HPP_

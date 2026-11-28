@@ -7,5 +7,6 @@
 #include "custom_msgs/msg/detail/yolov8_segmentation__struct.hpp"
 #include "custom_msgs/msg/detail/yolov8_segmentation__builder.hpp"
 #include "custom_msgs/msg/detail/yolov8_segmentation__traits.hpp"
+#include "custom_msgs/msg/detail/yolov8_segmentation__type_support.hpp"
 
 #endif  // CUSTOM_MSGS__MSG__YOLOV8_SEGMENTATION_HPP_

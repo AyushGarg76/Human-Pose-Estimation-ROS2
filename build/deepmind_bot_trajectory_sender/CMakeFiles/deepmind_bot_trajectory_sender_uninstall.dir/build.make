@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender
+CMAKE_SOURCE_DIR = /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/src/deepmind_bot/deepmind_bot_trajectory_sender
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/user/ros2_ws/build/deepmind_bot_trajectory_sender
+CMAKE_BINARY_DIR = /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_trajectory_sender
 
 # Utility rule file for deepmind_bot_trajectory_sender_uninstall.
 
@@ -67,7 +67,7 @@ include CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/compiler_depend.
 include CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/progress.make
 
 CMakeFiles/deepmind_bot_trajectory_sender_uninstall:
-	/usr/bin/cmake -P /home/user/ros2_ws/build/deepmind_bot_trajectory_sender/ament_cmake_uninstall_target/ament_cmake_uninstall_target.cmake
+	/usr/bin/cmake -P /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_trajectory_sender/ament_cmake_uninstall_target/ament_cmake_uninstall_target.cmake
 
 deepmind_bot_trajectory_sender_uninstall: CMakeFiles/deepmind_bot_trajectory_sender_uninstall
 deepmind_bot_trajectory_sender_uninstall: CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/build.make
@@ -82,6 +82,6 @@ CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/clean:
 .PHONY : CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/clean
 
 CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/depend:
-	cd /home/user/ros2_ws/build/deepmind_bot_trajectory_sender && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender /home/user/ros2_ws/src/deepmind_bot/deepmind_bot_trajectory_sender /home/user/ros2_ws/build/deepmind_bot_trajectory_sender /home/user/ros2_ws/build/deepmind_bot_trajectory_sender /home/user/ros2_ws/build/deepmind_bot_trajectory_sender/CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_trajectory_sender && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/src/deepmind_bot/deepmind_bot_trajectory_sender /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/src/deepmind_bot/deepmind_bot_trajectory_sender /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_trajectory_sender /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_trajectory_sender /home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_trajectory_sender/CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/deepmind_bot_trajectory_sender_uninstall.dir/depend
 

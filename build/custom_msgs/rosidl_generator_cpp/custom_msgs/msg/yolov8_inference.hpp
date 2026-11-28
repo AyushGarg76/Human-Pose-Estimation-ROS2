@@ -7,5 +7,6 @@
 #include "custom_msgs/msg/detail/yolov8_inference__struct.hpp"
 #include "custom_msgs/msg/detail/yolov8_inference__builder.hpp"
 #include "custom_msgs/msg/detail/yolov8_inference__traits.hpp"
+#include "custom_msgs/msg/detail/yolov8_inference__type_support.hpp"
 
 #endif  // CUSTOM_MSGS__MSG__YOLOV8_INFERENCE_HPP_
