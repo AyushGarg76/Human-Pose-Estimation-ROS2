@@ -922,4 +922,58 @@ Figures:
 
 Summary data: [`benchmark/results/combined_model_summary.csv`](benchmark/results/combined_model_summary.csv)
 
+## Model Selection: What Makes a Better Model?
+
+A better model is not necessarily the largest or the one with
+the highest FPS. For our human-following robot, we need a balance
+between detection reliability, pose accuracy, inference speed,
+latency and hardware requirements.
+
+### Evaluation Criteria
+
+| Metric | Meaning | Importance |
+|---|---|---|
+| Pose mAP | Accuracy of predicted keypoints against ground truth | Very High |
+| Precision | How many detected people are actually correct | High |
+| Recall | How many actual people are successfully detected | Very High |
+| FPS | Number of images processed per second | High |
+| Average Latency | Average time required for inference | High |
+| P95 Latency | Latency below which 95% of predictions complete | High |
+| GPU Memory | GPU resources consumed | Medium |
+| Temporal Stability | Consistency of predictions across frames | Very High |
+
+### Our Model Selection
+
+**Selected Model: YOLO11n-Pose**
+
+We selected YOLO11n-Pose as our provisional deployment model.
+
+Reasons:
+
+1. Highest measured throughput: 106.86 FPS.
+2. Lowest average inference latency: 9.36 ms.
+3. Lowest P95 latency: 11.80 ms.
+4. Suitable starting point for real-time inference on our GTX 1650.
+5. Leaves computational resources available for depth processing,
+   tracking and robot control.
+
+**Alternative: YOLO11s-Pose**
+
+YOLO11s-Pose achieved 64.13 FPS and 15.48 ms average latency.
+We retain it as a backup if visual testing demonstrates better
+reliability in difficult conditions.
+
+### Important Consideration
+
+Our benchmark measures inference performance, not ground-truth
+pose accuracy.
+
+Mean keypoint confidence cannot be treated as model accuracy.
+A proper accuracy comparison requires labelled keypoints and
+pose evaluation metrics such as OKS-based mAP.
+
+Therefore, YOLO11n is our current performance-based choice.
+Final selection will depend on visual validation and real-time
+ROS 2 simulation results.
+
 See [Ultralytics pose metrics](https://docs.ultralytics.com/tasks/pose) for ground-truth pose evaluation.
