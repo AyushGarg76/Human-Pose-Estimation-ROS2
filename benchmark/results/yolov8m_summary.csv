@@ -1,0 +1,2 @@
+model,images,average_latency_ms,median_latency_ms,p95_latency_ms,fps,total_people_detected,average_keypoint_confidence,peak_gpu_memory_MB
+YOLOv8m-Pose,248,45.704136197642704,45.3697220000322,48.667423149800015,21.879857780827663,161,0.7202326600549754,147.60400390625
