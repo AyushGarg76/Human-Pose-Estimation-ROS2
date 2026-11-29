@@ -202,7 +202,7 @@ If starting on a new machine:
 mkdir -p ~/human_pose_estimation_ws
 cd ~/human_pose_estimation_ws
 
-git clone https://github.com/devingw/Human-Pose-Estimation-using-YOLOv8-and-ROS2.git
+git clone https://github.com/AyushGarg76/Human-Pose-Estimation-ROS2.git
 
 cd Human-Pose-Estimation-using-YOLOv8-and-ROS2
 ```
