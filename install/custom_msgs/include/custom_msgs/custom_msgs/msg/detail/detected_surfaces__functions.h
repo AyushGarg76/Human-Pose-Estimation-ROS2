@@ -1,1 +1,0 @@
-/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/custom_msgs/rosidl_generator_c/custom_msgs/msg/detail/detected_surfaces__functions.h

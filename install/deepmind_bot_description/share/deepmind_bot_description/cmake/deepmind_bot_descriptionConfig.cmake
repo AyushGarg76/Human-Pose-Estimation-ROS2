@@ -1,1 +1,0 @@
-/home/ayush/human_pose_estimation_ws/Human-Pose-Estimation-using-YOLOv8-and-ROS2/build/deepmind_bot_description/ament_cmake_core/deepmind_bot_descriptionConfig.cmake
