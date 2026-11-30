@@ -310,7 +310,7 @@ The last part of the `git clone` command sets the folder name the code needs.
 ```bash
 mkdir -p ~/human_pose_estimation_ws
 cd ~/human_pose_estimation_ws
-git clone https://github.com/Spathneja21/Human-Pose-Estimation-ROS2.git Human-Pose-Estimation-using-YOLOv8-and-ROS2
+git clone https://github.com/AyushGarg76/Human-Pose-Estimation-ROS2.git Human-Pose-Estimation-using-YOLOv8-and-ROS2
 cd Human-Pose-Estimation-using-YOLOv8-and-ROS2
 ```
 
@@ -1048,7 +1048,7 @@ From the Git history:
 | Contributor | Commits as | Contribution |
 |---|---|---|
 | [@Spathneja21](https://github.com/Spathneja21) | Spathneja21 | Human following, SLAM, the experimental Nav2 mode and this README |
-| [@AyushGarg76](https://github.com/AyushGarg76) | Ayush Garg | [The repository this one is based on](https://github.com/AyushGarg76/Human-Pose-Estimation-ROS2), including its ROS 2 setup and the YOLO benchmark |
+| [@AyushGarg76](https://github.com/AyushGarg76) | Ayush Garg | This repository, including its ROS 2 setup and the YOLO benchmark |
 | [@devingw](https://github.com/devingw) | dgw, Devin | [Original project](https://github.com/devingw/Human-Pose-Estimation-using-YOLOv8-and-ROS2): DeepMind Bot simulation and YOLOv8 pose estimation |
 
 ---
