@@ -1047,8 +1047,7 @@ From the Git history:
 
 | Contributor | Commits as | Contribution |
 |---|---|---|
-| [@Spathneja21](https://github.com/Spathneja21) | Spathneja21 | Human following, SLAM, the experimental Nav2 mode and this README |
-| [@AyushGarg76](https://github.com/AyushGarg76) | Ayush Garg | This repository, including its ROS 2 setup and the YOLO benchmark |
+| [@AyushGarg76](https://github.com/AyushGarg76) | Ayush Garg | This repository, including its ROS 2 setup and the YOLO benchmark. Also added the SLAM and Human Follower |
 | [@devingw](https://github.com/devingw) | dgw, Devin | [Original project](https://github.com/devingw/Human-Pose-Estimation-using-YOLOv8-and-ROS2): DeepMind Bot simulation and YOLOv8 pose estimation |
 
 ---
