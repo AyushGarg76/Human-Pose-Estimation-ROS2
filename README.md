@@ -9,15 +9,17 @@
 
 **A simulated robot that finds a walking person with YOLO pose estimation, follows them around a gallery, and maps the room with SLAM as it goes.**
 
-[Demo](#-demo) · [Features](#-features) · [Architecture](#-system-architecture) · [Installation](#-installation) · [Usage](#-usage) · [Configuration](#-configuration) · [Results](#-results) · [Troubleshooting](#-troubleshooting)
+[Project Demonstration](#-project-demonstration) · [Features](#-features) · [Architecture](#-system-architecture) · [Installation](#-installation) · [Usage](#-usage) · [Configuration](#-configuration) · [Results](#-results) · [Troubleshooting](#-troubleshooting)
 
 ---
 
-## 🎬 Demo
+## 🎬 Project Demonstration
 
-![Demo](images/demo.gif)
+See the full end-to-end demonstration of YOLO pose estimation, human following and live SLAM mapping:
 
-*Human following with SLAM. The recording has not been added yet; save it as `images/demo.gif`.*
+https://github.com/user-attachments/assets/a2d908ce-a296-4fa9-a3ab-962d8c378d5a
+
+*Full end-to-end project demonstration. If the player doesn't load, [watch the video here](videos/Project_demo_embed.mp4).*
 
 ![YOLO pose estimation](images/yolo_pose_estimation_image.gif)
 
