@@ -17,7 +17,7 @@
 
 See the full end-to-end demonstration of YOLO pose estimation, human following and live SLAM mapping:
 
-https://github.com/user-attachments/assets/a2d908ce-a296-4fa9-a3ab-962d8c378d5a
+https://github.com/user-attachments/assets/ec5d5220-76db-47a7-be5d-52e5be3953d3
 
 *Full end-to-end project demonstration. If the player doesn't load, [watch the video here](videos/Project_demo_embed.mp4).*
 
