@@ -19,6 +19,7 @@ See the full end-to-end demonstration of YOLO pose estimation, human following a
 
 https://github.com/user-attachments/assets/ec5d5220-76db-47a7-be5d-52e5be3953d3
 
+
 *Full end-to-end project demonstration. If the player doesn't load, [watch the video here](videos/Project_demo_embed.mp4).*
 
 ![YOLO pose estimation](images/yolo_pose_estimation_image.gif)
